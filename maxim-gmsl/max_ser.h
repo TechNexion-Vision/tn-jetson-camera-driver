@@ -27,6 +27,7 @@
 
 #define MAX_SER_CFGI_INFOFR_TR3			0x7b
 #define MAX_SER_CFGL_SPI_TR3			0x83
+#define MAX_SER_CFGC_CC_TR3				0x8b
 #define MAX_SER_CFGL_GPIO_TR3			0x93
 #define MAX_SER_CFGL_IIC_X_TR3			0xa3
 #define MAX_SER_CFGL_IIC_Y_TR3			0xab
