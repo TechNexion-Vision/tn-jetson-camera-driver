@@ -770,6 +770,7 @@ int max_ser_fix_tx_ids(struct regmap *regmap, u8 addr)
 	unsigned int addr_regs[] = {
 		MAX_SER_CFGI_INFOFR_TR3,
 		MAX_SER_CFGL_SPI_TR3,
+		MAX_SER_CFGC_CC_TR3,
 		MAX_SER_CFGL_GPIO_TR3,
 		MAX_SER_CFGL_IIC_X_TR3,
 		MAX_SER_CFGL_IIC_Y_TR3,
