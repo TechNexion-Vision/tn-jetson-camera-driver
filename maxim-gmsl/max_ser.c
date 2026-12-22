@@ -781,6 +781,14 @@ int max_ser_fix_tx_ids(struct regmap *regmap, u8 addr)
 	for (i = 0; i < ARRAY_SIZE(addr_regs); i++) {
 		ret = regmap_update_bits(regmap, addr_regs[i],
 					   MAX_SER_CFGI_TX_SRC_ID, addr);
+		/* Changing the control-channel source ID can lose the ACK. */
+		if (ret == -EREMOTEIO && addr_regs[i] == MAX_SER_CFGC_CC_TR3) {
+			unsigned int val;
+
+			if (!regmap_read(regmap, addr_regs[i], &val) &&
+			    (val & MAX_SER_CFGI_TX_SRC_ID) == addr)
+				ret = 0;
+		}
 		if (ret)
 			return ret;
 	}
